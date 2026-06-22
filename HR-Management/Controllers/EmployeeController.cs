@@ -56,5 +56,12 @@ namespace API.Controllers
             });
         }
 
+        [HttpGet("GetPagedEmployee")]
+        public async Task<ActionResult<PagingResult<EmployeeResponse>>> GetEmployeesPaged([FromQuery] GetEmployeesPagedQuery query)
+        {
+            var result = await _mediator.Send(query);
+            return Ok(result);
+        }
+
     }
 }

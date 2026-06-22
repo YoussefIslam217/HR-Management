@@ -13,5 +13,13 @@ namespace Core.Repositories
         Task UpdateAsync(Employee employee);
         Task<bool> DeleteEmployee(int Id);
         Task<bool> ExistsAsync(int id);
+        Task<(IEnumerable<Employee> Items, int TotalCount)> GetEmployeesPagedAsync
+            (
+            string? search,
+            string? sortBy,
+            bool isDescending,
+            int pageNumber,
+            int pageSize
+            );
     }
 }
